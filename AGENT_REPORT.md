@@ -110,7 +110,7 @@ runs behind the published tables were done again.
 
 - **No result was wrong.** No solved instance, cost or quick result changed, and no
   earlier bound was above a published cost.
-- 14 instances of the 20 s pass lose their bound, because the root was cut. These
+- 13 instances of the 20 s pass lose their bound, because the root was cut. These
   bounds were only in `results/`, not in the README.
 - **README, root gap of type D**: 5/6 roots and 0.076 % become 6/6 and 0.066 %. The
   root of `gapd_1` now converges, just before the limit.

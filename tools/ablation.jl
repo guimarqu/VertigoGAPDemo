@@ -16,9 +16,9 @@ const CONFIGURATIONS = [
 function compare_pricers(instances, time_limit)
     println("\nRoot column generation\n\n| Instance | Pricer | Status | LP | Time |\n|---|---|---|---|---|")
     for inst in instances, pricer in ("mip", "dp", "vertigo")
-        time_s = @elapsed output = solve_root(inst, Settings(; pricer, alpha = 0.0, time_limit))
-        @printf("| %s | %s | %s | %.3f | %.2f s |\n",
-            inst.name, pricer, output.status, output.master_lp_obj, time_s)
+        time_s = @elapsed root = solve_root(inst, Settings(; pricer, alpha = 0.0, time_limit))
+        @printf("| %s | %s | %s | %s | %.2f s |\n",
+            inst.name, pricer, root.is_complete ? "converged" : "time limit", _cell(root.lp), time_s)
         flush(stdout)
     end
     return nothing
@@ -54,4 +54,6 @@ function ablation_main(args)
     return nothing
 end
 
-ablation_main(ARGS)
+if abspath(PROGRAM_FILE) == @__FILE__
+    ablation_main(ARGS)
+end

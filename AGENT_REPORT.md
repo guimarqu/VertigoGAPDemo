@@ -14,9 +14,10 @@ Branch `bks-bench`, Vertigo bf376be, Julia 1.12.2, HiGHS.jl 1.29.1. Nothing was 
 | 2 Pricers | done | `KnapsackPricer`, own DP, HiGHS MIP |
 | 3 Settings | done | 4 configurations on type C; one run on a shared machine |
 | 4 Bench | partial | `quick` done; `full` is for the orchestrator |
-| 5 Root gap by type | partial | 25 of the 39 roots of types A to E, from a pass of 20 s per instance |
+| 5 Root gap by type | partial | 26 of the 39 roots of types A to E, from a pass of 20 s per instance |
 
-Tests: 830 pass, 0 fail.
+Tests: 1290 pass, 0 fail, including time limits from 0 to the full solve time on 5
+cases, and 14 short limits on a model where Vertigo alone gives a bound of `Inf`.
 
 Choices made without asking:
 
@@ -26,20 +27,20 @@ Choices made without asking:
   separate set, `large`, downloaded from a Web Archive snapshot of Yagiura's page.
 - `max_cg_iterations` is raised to 1 000 000. With the default of 1000, the root
   of `gapc_1` stops before converging, and its value is then no bound.
-- Smoothing 0.5 is the default, from the ablation below.
+- Smoothing 0.5 is the default: without it, the root of `gapc_1` does not converge in 60 s.
 - No cuts: inequalities valid for a single knapsack cannot improve this master.
 
 ## 2. Quick set
 
-`results/20261220T141906Z-quick.md`. Times are indicative: the machine was shared.
+`results/20261220T170331Z-quick.md`, with the time-limit guard. Times are indicative: the machine was shared.
 
 Settings: `Settings("vertigo", 0.5, 0, "fractional", 60.0, false)`
 
 | Family | n × m | Solved | Root gap to BKS | Final gap | Gap to BKS | Time |
 |---|---|---|---|---|---|---|
-| C | 100 × 5 | 1/1 | 0.069 % | 0.000 % | 0.000 % | 2.9 s |
-| C | 100 × 10 | 1/1 | 0.153 % | 0.000 % | 0.000 % | 5.8 s |
-| C | 100 × 20 | 1/1 | 0.107 % | 0.000 % | 0.000 % | 1.5 s |
+| C | 100 × 5 | 1/1 | 0.069 % | 0.000 % | 0.000 % | 3.1 s |
+| C | 100 × 10 | 1/1 | 0.153 % | 0.000 % | 0.000 % | 6.0 s |
+| C | 100 × 20 | 1/1 | 0.107 % | 0.000 % | 0.000 % | 1.6 s |
 | orlib | 15 × 5 | 5/5 | 0.077 % | 0.000 % | 0.000 % | 0.0 s |
 | orlib | 20 × 5 | 5/5 | 0.218 % | 0.000 % | 0.000 % | 0.0 s |
 | orlib | 25 × 5 | 5/5 | – | 0.000 % | – | 0.1 s |
@@ -47,8 +48,8 @@ Settings: `Settings("vertigo", 0.5, 0, "fractional", 60.0, false)`
 
 ### Ablation on type C, 60 s per solve
 
-One run, with other agents on the machine. An earlier run, stopped halfway, gave
-root times about half of these, so only large differences mean something.
+The search was run again with the guard. The root table is from before it; none of
+its converged rows is near the limit. Times vary by a factor of two between runs.
 
 Root column generation
 
@@ -73,34 +74,49 @@ Root column generation
 | gapc_5 | dp | optimal | 2390.171 | 8.25 s |
 | gapc_5 | vertigo | optimal | 2390.171 | 8.36 s |
 
-Branch-and-price
+Branch-and-price, with the guard
 
 | Instance | Configuration | Status | Bound | Cost | BKS | Nodes | Time |
 |---|---|---|---|---|---|---|---|
-| gapc_0 | baseline | OPTIMAL | 1931 | 1931 | 1931 | 5 | 13.7 s |
-| gapc_0 | smoothing | OPTIMAL | 1931 | 1931 | 1931 | 11 | 6.8 s |
-| gapc_0 | + subgradient | TIME_LIMIT | 1930 | 1933 | 1931 | 140 | 60.0 s |
-| gapc_0 | + strong | OPTIMAL | 1931 | 1931 | 1931 | 7 | 5.9 s |
-| gapc_1 | baseline | TIME_LIMIT | 3402 |  | 3456 | 1 | 60.1 s |
-| gapc_1 | smoothing | TIME_LIMIT | 3455 |  | 3456 | 14 | 60.0 s |
-| gapc_1 | + subgradient | TIME_LIMIT | 3455 |  | 3456 | 21 | 60.0 s |
-| gapc_1 | + strong | TIME_LIMIT | 3455 |  | 3456 | 3 | 60.4 s |
+| gapc_0 | baseline | OPTIMAL | 1931 | 1931 | 1931 | 5 | 6.6 s |
+| gapc_0 | smoothing | OPTIMAL | 1931 | 1931 | 1931 | 11 | 3.1 s |
+| gapc_0 | + subgradient | OPTIMAL | 1931 | 1931 | 1931 | 143 | 44.4 s |
+| gapc_0 | + strong | OPTIMAL | 1931 | 1931 | 1931 | 7 | 6.1 s |
+| gapc_1 | baseline | TIME_LIMIT |  |  | 3456 | 1 | 60.1 s |
+| gapc_1 | smoothing | TIME_LIMIT | 3455 |  | 3456 | 14 | 62.7 s |
+| gapc_1 | + subgradient | TIME_LIMIT | 3455 |  | 3456 | 20 | 61.6 s |
+| gapc_1 | + strong | TIME_LIMIT | 3455 |  | 3456 | 3 | 61.9 s |
 | gapc_2 | baseline | OPTIMAL | 1402 | 1402 | 1402 | 45 | 3.3 s |
-| gapc_2 | smoothing | OPTIMAL | 1402 | 1402 | 1402 | 101 | 5.9 s |
+| gapc_2 | smoothing | OPTIMAL | 1402 | 1402 | 1402 | 101 | 6.0 s |
 | gapc_2 | + subgradient | OPTIMAL | 1402 | 1402 | 1402 | 11 | 0.8 s |
 | gapc_2 | + strong | OPTIMAL | 1402 | 1402 | 1402 | 11 | 3.3 s |
-| gapc_3 | baseline | TIME_LIMIT | 2804 | 2808 | 2806 | 62 | 60.4 s |
-| gapc_3 | smoothing | TIME_LIMIT | 2804 | 2815 | 2806 | 75 | 60.0 s |
-| gapc_3 | + subgradient | TIME_LIMIT | 2804 | 2807 | 2806 | 168 | 60.2 s |
-| gapc_3 | + strong | TIME_LIMIT | 2804 |  | 2806 | 9 | 64.4 s |
-| gapc_4 | baseline | OPTIMAL | 1243 | 1243 | 1243 | 27 | 3.6 s |
-| gapc_4 | smoothing | OPTIMAL | 1243 | 1243 | 1243 | 45 | 5.0 s |
-| gapc_4 | + subgradient | OPTIMAL | 1243 | 1243 | 1243 | 23 | 2.3 s |
-| gapc_4 | + strong | OPTIMAL | 1243 | 1243 | 1243 | 23 | 11.0 s |
-| gapc_5 | baseline | TIME_LIMIT | 2391 | 2392 | 2391 | 130 | 60.1 s |
-| gapc_5 | smoothing | OPTIMAL | 2391 | 2391 | 2391 | 29 | 11.2 s |
-| gapc_5 | + subgradient | TIME_LIMIT | 2391 | 2395 | 2391 | 161 | 60.1 s |
-| gapc_5 | + strong | TIME_LIMIT | 2391 |  | 2391 | 15 | 62.3 s |
+| gapc_3 | baseline | TIME_LIMIT | 2804 | 2808 | 2806 | 62 | 60.3 s |
+| gapc_3 | smoothing | TIME_LIMIT | 2804 | 2816 | 2806 | 65 | 60.1 s |
+| gapc_3 | + subgradient | TIME_LIMIT | 2804 | 2809 | 2806 | 157 | 60.1 s |
+| gapc_3 | + strong | TIME_LIMIT | 2804 |  | 2806 | 17 | 61.7 s |
+| gapc_4 | baseline | OPTIMAL | 1243 | 1243 | 1243 | 27 | 1.6 s |
+| gapc_4 | smoothing | OPTIMAL | 1243 | 1243 | 1243 | 45 | 1.6 s |
+| gapc_4 | + subgradient | OPTIMAL | 1243 | 1243 | 1243 | 17 | 0.6 s |
+| gapc_4 | + strong | OPTIMAL | 1243 | 1243 | 1243 | 23 | 2.8 s |
+| gapc_5 | baseline | OPTIMAL | 2391 | 2391 | 2391 | 135 | 22.3 s |
+| gapc_5 | smoothing | OPTIMAL | 2391 | 2391 | 2391 | 29 | 6.2 s |
+| gapc_5 | + subgradient | OPTIMAL | 2391 | 2391 | 2391 | 393 | 47.4 s |
+| gapc_5 | + strong | TIME_LIMIT | 2391 | 2401 | 2391 | 55 | 61.2 s |
+
+### What the guard changed (Vertigo #227)
+
+`tools/complete_runs.jl` is a copy from VertigoRosteringDemo, commit 24ddca9. The
+runs behind the published tables were done again.
+
+- **No result was wrong.** No solved instance, cost or quick result changed, and no
+  earlier bound was above a published cost.
+- 14 instances of the 20 s pass lose their bound, because the root was cut. These
+  bounds were only in `results/`, not in the README.
+- **README, root gap of type D**: 5/6 roots and 0.076 % become 6/6 and 0.066 %. The
+  root of `gapd_1` now converges, just before the limit.
+- **README, ablation**: solved instances go from 3, 4, 2, 3 to 4, 4, 4, 3. The cause is
+  the load of the machine, not the guard. Smoothing stays the default because it makes
+  the root of `gapc_1` converge, no longer because it solves more instances.
 
 ## 3. BKS
 
@@ -121,7 +137,8 @@ is feasible and costs 55404.
 | Limit | Issue |
 |---|---|
 | A known solution cannot be combined with a pricer (not used here) | #182, open; read, not reproduced |
-| The root time is not reported; the root LP value of an unconverged root is returned without a warning | new, draft 4 |
+| Wrong status or bound when the time limit falls inside column generation | #227; reproduced, guarded by `tools/complete_runs.jl` |
+| The root time is not reported | new, draft 4 |
 | `beas_15_5_0` in `examples/gap/instances.zip` is another instance | new, draft 1 |
 | Eight wrong optima in `examples/gap/instances_metadata.json` | new, draft 2 |
 | The docs say strong branching fails with HiGHS 1.29; it works here | new, draft 3 |
@@ -144,6 +161,9 @@ The literature alone takes at most about 14 h:
 ```sh
 ... tools/bench.jl --set full --family orlib,homemade,beas,A,B,C,D,E --time-limit 1800
 ```
+
+With the guard, a run ends after the node under way, so each instance can exceed its
+1800 s by one node. The overrun was 9 s at most in the 20 s pass, but is not bounded.
 
 Results are written after each instance, so a run can be stopped without losing them.
 

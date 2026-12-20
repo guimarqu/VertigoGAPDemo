@@ -91,21 +91,20 @@ end
 
 function bench_instance(inst, known, settings, machine)
     time_s = @elapsed result = solve(inst, settings)
-    output, cost = result.output, result.cost
-    dual_bound = isfinite(output.best_dual_bound) ? output.best_dual_bound : nothing
-    _check_against_references(inst, known, output.status, cost, dual_bound)
+    cost, dual_bound = result.cost, result.bound
+    _check_against_references(inst, known, result.status, cost, dual_bound)
 
     nb_machines, nb_tasks = size(inst.cost)
     return (;
         instance = inst.name, n = nb_tasks, m = nb_machines,
-        status = string(output.status), time_s,
-        root_lp = converged_root_lp(output),
+        status = result.status, time_s,
+        root_lp = result.root_lp,
         root_time_s = nothing,    # not exposed by Vertigo
         dual_bound, primal_bound = cost,
         bks = known.cost, bks_optimal = known.is_optimal,
         gap_pct = isnothing(cost) ? nothing : _gap_pct(cost, dual_bound, cost),
         gap_to_bks_pct = isnothing(known.cost) ? nothing : _gap_pct(cost, known.cost, known.cost),
-        nodes = output.nodes_explored, machine...
+        nodes = result.nodes, machine...
     )
 end
 
@@ -117,7 +116,7 @@ function _check_against_references(inst, known, status, cost, dual_bound)
     if !isnothing(dual_bound) && !isnothing(known.cost) && dual_bound > known.cost + 1e-6
         error("$(inst.name): the bound $dual_bound is above the published cost $(known.cost)")
     end
-    if string(status) == "OPTIMAL" && size(inst.cost, 2) <= MAX_TASKS_FOR_COMPACT
+    if status == "OPTIMAL" && size(inst.cost, 2) <= MAX_TASKS_FOR_COMPACT
         optimum = solve_compact(inst)
         if abs(cost - optimum) > 1e-6
             error("$(inst.name): branch-and-price finds $cost, the compact MIP $optimum")

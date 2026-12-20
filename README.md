@@ -191,13 +191,13 @@ pass of 20 s per instance. It only has the roots that converge in that time.
 | A | 5/6 | 0.000 % | 0.000 % |
 | B | 5/6 | 0.060 % | 0.226 % |
 | C (up to 200 tasks) | 5/6 | 0.087 % | 0.153 % |
-| D (up to 200 tasks) | 5/6 | 0.076 % | 0.143 % |
+| D (up to 200 tasks) | 6/6 | 0.066 % | 0.143 % |
 | E | 5/15 | 0.045 % | 0.078 % |
 
 The gaps are small for every type. On D and E the difficulty is elsewhere: no
 instance is solved in 20 s, and most runs end without a feasible solution. No
-root with 5 machines and 200 tasks, nor with 400 tasks or more, converges in that
-time.
+root with 400 tasks or more converges in that time, and only one of the five with
+5 machines and 200 tasks does (`gapd_1`, at the very end of the time limit).
 
 Vertigo may stop column generation once the bound and the LP value round to the
 same integer, so a root LP value can be above the exact one by less than 1.
@@ -205,8 +205,8 @@ same integer, so a root LP value can be above the exact one by less than 1.
 ### Which settings?
 
 `tools/ablation.jl` compares the pricers at the root, then four configurations of
-the search, on the six type C instances of GAPLIB. This is one run, 60 s per
-solve, on a shared machine: do not read small differences.
+the search, on the six type C instances of GAPLIB, with 60 s per solve. The
+machine was shared: do not read small differences.
 
 **Pricers**, without smoothing. Both dynamic programs converge on 5 of the 6
 roots, HiGHS on 3. On these three, they are over ten times faster than HiGHS.
@@ -216,13 +216,14 @@ Between the two, there is no clear difference.
 
 | Configuration | Solved | Remark |
 |---|---|---|
-| most-fractional branching alone | 3/6 | the root of 200 × 5 does not converge |
-| smoothing 0.5 (default) | 4/6 | the root of 200 × 5 converges |
-| smoothing 0.5 and subgradient warm start | 2/6 | |
-| smoothing 0.5 and strong branching | 3/6 | fewer nodes, but slower ones |
+| most-fractional branching alone | 4/6 | the root of 200 × 5 does not converge: no bound |
+| smoothing 0.5 (default) | 4/6 | the root of 200 × 5 converges, bound 3455 for a BKS of 3456 |
+| smoothing 0.5 and subgradient warm start | 4/6 | as above; slower on two of the four solved |
+| smoothing 0.5 and strong branching | 3/6 | as above; fewer nodes, but slower ones |
 
-The default was chosen on these six instances, and the difference is one or two
-of them. It is a reasonable setting, not a proven one.
+The number of solved instances does not separate the first three: an earlier run,
+with more load on the machine, gave 3, 4, 2 and 3. Smoothing is the default because
+it makes the root of 200 × 5 converge. It is a reasonable setting, not a proven one.
 
 ### This demo or `examples/gap`?
 
@@ -235,6 +236,6 @@ Vertigo with the literature: sourced BKS, root gaps, checked solutions.
 | What | Why | Tracked in |
 |---|---|---|
 | The column `root_time_s` of the benchmark is empty | Vertigo does not report the time spent at the root | draft 4 of [`ISSUES_DRAFT.md`](ISSUES_DRAFT.md) |
-| No root LP value when the time runs out at the root | the master has not converged, so its value is not a bound | draft 4 |
+| No bound, no root LP value and no proof when the time runs out at the root | Vertigo can drop a feasible node, or report a wrong bound or a false `OPTIMAL`, when the limit falls inside column generation. [`tools/complete_runs.jl`](tools/complete_runs.jl) lets the limit stop the search between two nodes only | [#227](https://github.com/guimarqu/Vertigo.jl/issues/227) |
 | A known solution cannot start the search | external solutions fail with a pricer set by `set_pricer!` | [#182](https://github.com/guimarqu/Vertigo.jl/issues/182) |
-| A run can exceed its time limit, by 15 s on 1600 tasks and 80 machines | Vertigo checks the time between iterations, not during one; the limit does not cover building the model | – |
+| A run can exceed its time limit | after the root, the node under way is always finished, with its strong branching probes: that is the price of the guard above. At the root, Vertigo checks the time between iterations only (9 s late on 1600 tasks and 80 machines) | #227 |

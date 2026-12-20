@@ -8,6 +8,7 @@ include("model.jl")
 include("pricers/knapsack_dp.jl")
 include("tools/read_instance.jl")
 include("tools/check_solution.jl")
+include("tools/complete_runs.jl")
 include("tools/reference.jl")
 
 # ── Settings ──────────────────────────────────────────────────────────────────
@@ -33,26 +34,32 @@ How to solve an instance:
     log::Bool = false
 end
 
-function _colgen_config(settings)
-    return ColGenConfig(
+function _colgen_config(settings; time_limit = settings.time_limit)
+    return ColGenConfig(;
         smoothing_alpha = settings.alpha,
         subgradient_iterations = settings.subgradient,
         # The default, 1000, stops before convergence on 200 tasks and 5
         # machines: the root value is then no bound. Only time stops it here.
         max_cg_iterations = 1_000_000,
-        time_limit = settings.time_limit,
+        time_limit,
         silent = !settings.log
     )
 end
 
-function _branch_and_price_config(settings)
-    strategies = Dict(
+function _branching_rule(settings)
+    rules = Dict(
         "fractional" => Vertigo.Branching.MostFractionalBranching(),
         "strong" => Vertigo.Branching.MultiPhaseStrongBranching()
     )
+    return rules[settings.branching]
+end
+
+function _branch_and_price_config(settings, strategy)
     return BranchCutPriceConfig(
-        colgen = _colgen_config(settings),
-        branching_strategy = strategies[settings.branching],
+        # The limit is on the search alone: one on each column generation run
+        # could cut a node in the middle.
+        colgen = _colgen_config(settings; time_limit = Inf),
+        branching_strategy = strategy,
         time_limit = settings.time_limit,
         log_level = settings.log ? 1 : 0
     )
@@ -74,46 +81,64 @@ end
 # ── Solve ─────────────────────────────────────────────────────────────────────
 
 """
-    solve_root(inst, settings) -> ColGenOutput
+    solve_root(inst, settings) -> NamedTuple
 
-Column generation alone: the bound of the root node.
+Column generation alone, the root node: `is_complete`, whether it converged, and
+`lp`, the value of the master LP, or `nothing` if it did not.
 """
-solve_root(inst, settings) = _run_vertigo(inst, settings, _colgen_config(settings)).optimizer.output
+function solve_root(inst, settings)
+    elapsed = @elapsed run = _run_vertigo(inst, settings, _colgen_config(settings))
+    # Past the limit, not even the status `optimal` can be trusted: see
+    # `tools/complete_runs.jl`.
+    output = run.optimizer.output
+    is_complete = elapsed < settings.time_limit && output.status == Vertigo.ColGen.optimal
+    return (; is_complete, lp = is_complete ? output.master_lp_obj : nothing)
+end
 
 """
     solve(inst, settings) -> NamedTuple
 
-Branch-and-price. `cost` is the cost of the solution as recomputed by
-`check_solution`, or `nothing` without a solution; `output` is the `BPOutput`.
+Branch-and-price:
+- `status`: the status of Vertigo, as a string
+- `cost`, `x`: the solution and its cost as recomputed by `check_solution`
+- `bound`: the proven lower bound
+- `root_lp`: the value of the master LP at the root
+- `nodes`: the number of nodes evaluated
+
+A missing value is `nothing`. If the time runs out in the root node, nothing is
+proved: the status is `"TIME_LIMIT"`, without a bound nor a root value.
 
 Throws an error if the solution is infeasible or if Vertigo reports another cost.
 """
 function solve(inst, settings)
-    optimizer, x = _run_vertigo(inst, settings, _branch_and_price_config(settings))
+    strategy = CompleteRuns(_branching_rule(settings))
+    config = _branch_and_price_config(settings, strategy)
+    optimizer, x = _run_vertigo(inst, settings, config)
     output = optimizer.output
-    if isnothing(output.incumbent)
-        return (; cost = nothing, output, x = nothing)
+    is_proved = strategy.is_root_complete[]
+    cost, solution = _checked_solution(inst, optimizer, x)
+    return (;
+        status = is_proved ? string(output.status) : "TIME_LIMIT",
+        cost, x = solution,
+        bound = is_proved && isfinite(output.best_dual_bound) ? output.best_dual_bound : nothing,
+        root_lp = is_proved ? output.root_lp_value : nothing,
+        nodes = output.nodes_explored
+    )
+end
+
+function _checked_solution(inst, optimizer, x)
+    incumbent = optimizer.output.incumbent
+    if isnothing(incumbent)
+        return nothing, nothing
     end
     solution = [MOI.get(optimizer, MOI.VariablePrimal(), x[k, t])
                 for k in axes(x, 1), t in axes(x, 2)]
     cost = check_solution(inst, solution)
-    reported = output.incumbent.obj_value
-    if abs(cost - reported) > 1e-6
-        error("$(inst.name): Vertigo reports a cost of $reported, the solution costs $cost")
+    if abs(cost - incumbent.obj_value) > 1e-6
+        error("$(inst.name): Vertigo reports a cost of $(incumbent.obj_value), " *
+              "the solution costs $cost")
     end
-    return (; cost, output, x = solution)
-end
-
-"""
-    converged_root_lp(output) -> Union{Float64,Nothing}
-
-The root LP value, or `nothing` if the time ran out in the root node: the master
-has then not converged, and its value is no bound.
-"""
-function converged_root_lp(output)
-    is_stopped_at_root =
-        output.nodes_explored <= 1 && string(output.status) == "TIME_LIMIT"
-    return is_stopped_at_root ? nothing : output.root_lp_value
+    return cost, solution
 end
 
 # A decomposition is used by one run only: each run builds its own.
@@ -200,11 +225,10 @@ function main(args)
     inst = read_instance(only(paths))
     println(inst.name, ": ", size(inst.cost, 1), " machines, ", size(inst.cost, 2), " tasks")
     elapsed = @elapsed result = solve(inst, settings)
-    output = result.output
-    println("status      ", output.status, " in ", round(elapsed; digits = 1), " s, ",
-        output.nodes_explored, " nodes")
-    println("root LP     ", something(converged_root_lp(output), "not converged"))
-    println("bound       ", output.best_dual_bound)
+    println("status      ", result.status, " in ", round(elapsed; digits = 1), " s, ",
+        result.nodes, " nodes")
+    println("root LP     ", something(result.root_lp, "not converged"))
+    println("bound       ", something(result.bound, "none proved"))
     println("cost        ", something(result.cost, "no solution"))
     if !isnothing(result.x) && size(inst.cost, 2) <= 40
         for k in axes(inst.cost, 1)

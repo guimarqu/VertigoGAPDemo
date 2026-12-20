@@ -40,6 +40,34 @@ function solve_knapsack_mip(costs, weights, capacity)
     return objective_value(model)
 end
 
+# Feasible, of cost 1e6. The costs are above the one of the artificial variables
+# and the pricing is slow, so that a time limit falls in Phase 0 or Phase 1 of the
+# root, where Vertigo can prove something false. From VertigoRosteringDemo.
+function slow_root_bound(strategy; time_limit)
+    model = Model()
+    @variable(model, x[k in 1:2, t in 1:1], Bin)
+    @constraint(model, assign[t in 1:1], x[1, t] + x[2, t] == 1)
+    @objective(model, Min, 1e6 * x[1, 1] + 2e6 * x[2, 1])
+    decomposition, _ = @dantzig_wolfe model begin
+        x[k, _] => subproblem(k)
+        assign[_] => master()
+    end
+    for k in 1:2
+        set_pricer!(decomposition, [x[k, 1]]) do query
+            sleep(0.2)
+            cost = only(query.costs)
+            return OracleAnswer([[Float64(cost < 0)]], min(cost, 0.0))
+        end
+    end
+    config = BranchCutPriceConfig(;
+        colgen = ColGenConfig(silent = true), branching_strategy = strategy, time_limit
+    )
+    highs = optimizer_with_attributes(HiGHS.Optimizer, MOI.Silent() => true)
+    optimizer = Vertigo.Optimizer(decomposition, highs, config)
+    MOI.optimize!(optimizer)
+    return optimizer.output.best_dual_bound
+end
+
 @testset "GAP demo" begin
     @testset "values before the restructuring: $path, $pricer" for
             (path, lp, root, optimum) in BEFORE, pricer in PRICERS
@@ -47,9 +75,9 @@ end
         settings = Settings(; pricer, alpha = 0.0)
         @test solve_compact_lp(inst) ≈ lp atol = 1e-9
         @test solve_compact(inst) ≈ optimum atol = 1e-9
-        @test solve_root(inst, settings).master_lp_obj ≈ root atol = 1e-9
+        @test solve_root(inst, settings).lp ≈ root atol = 1e-9
         result = solve(inst, settings)
-        @test string(result.output.status) == "OPTIMAL"
+        @test result.status == "OPTIMAL"
         @test result.cost == optimum
     end
 
@@ -125,6 +153,34 @@ end
         for path in readdir(SMALL; join = true)
             @test haskey(best_known, read_instance(path).name)
         end
+    end
+
+    @testset "a root cut by the time limit proves nothing" begin
+        for time_limit in [0.1:0.1:1.4; Inf]
+            strategy = CompleteRuns(Vertigo.Branching.MostFractionalBranching())
+            bound = slow_root_bound(strategy; time_limit)
+            @test !strategy.is_root_complete[] || bound <= 1e6 + 1e-4
+            @test strategy.is_root_complete[] || isfinite(time_limit)
+        end
+    end
+
+    @testset "no false proof at a time limit: $name, $pricer" for
+            (name, pricer) in [("gap1_0", "mip"), ("gap2_3", "mip"), ("gap2_3", "vertigo"),
+                               ("gap3_2", "vertigo"), ("gapc_2", "vertigo")]
+        inst = read_instance(joinpath(SMALL, "$name.json"))
+        full_time = @elapsed full = solve(inst, Settings(; pricer))
+        @test full.status == "OPTIMAL"
+        for share in 0:0.05:1
+            time_limit = share * full_time
+            result = solve(inst, Settings(; pricer, time_limit))
+            @test isnothing(result.bound) || result.bound <= full.cost + 1e-6
+            @test result.status in ("OPTIMAL", "TIME_LIMIT")
+            @test result.status != "OPTIMAL" || result.cost == full.cost
+            root = solve_root(inst, Settings(; pricer, time_limit))
+            @test isnothing(root.lp) || root.lp <= full.cost + 1e-6
+        end
+        nothing_proved = solve(inst, Settings(; pricer, time_limit = 0.0))
+        @test isnothing(nothing_proved.bound) && isnothing(nothing_proved.root_lp)
     end
 
     @testset "strong branching and root settings keep the optimum" begin

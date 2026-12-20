@@ -58,6 +58,14 @@ benchmark has to run column generation a second time to know the root time.
 
 **Expected**: a field `root_time`, in seconds, next to `root_lp_value`.
 
-Related: when the time limit stops column generation in the root node,
-`root_lp_value` holds the value of a restricted master that has not converged,
-which is not a bound. The docstring does not say so.
+## Already filed: #227, wrong status or bound at the time limit
+
+Not a new draft. Seen here too, with the model of `slow_root_bound` in
+`test/runtests.jl`, which is feasible with an optimum of 1e6: without the guard,
+time limits of 0.5 to 0.8 s give a bound of `Inf`. The limits depend on the machine.
+
+One more symptom for that issue: `BPOutput.root_lp_value` is then the value of a
+restricted master that has not converged, which is not a bound either.
+
+In this demo, `tools/complete_runs.jl` is the guard, copied from
+VertigoRosteringDemo. Remove it once #227 is fixed.

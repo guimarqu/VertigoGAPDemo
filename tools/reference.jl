@@ -24,6 +24,9 @@ end
 function _solve_with_highs(model)
     set_optimizer(model, HiGHS.Optimizer)
     set_silent(model)
+    set_attribute(model, "threads", 1)
+    # The default gap, 1e-4, accepts a cost 1 above the optimum from 10 000 on.
+    set_attribute(model, "mip_rel_gap", 0.0)
     optimize!(model)
     if termination_status(model) != OPTIMAL
         error("compact model: $(termination_status(model))")

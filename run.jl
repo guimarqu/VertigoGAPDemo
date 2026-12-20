@@ -1,61 +1,202 @@
-# Command line: solve one instance by branch-and-price and compare it with the
-# compact MIP.
+# Command line: solve one instance by branch-and-price. Assembles the model, the
+# pricer and the settings; `tools/bench.jl` uses the same `solve`.
 
 using HiGHS
 using Vertigo
 
 include("model.jl")
+include("pricers/knapsack_dp.jl")
 include("tools/read_instance.jl")
+include("tools/check_solution.jl")
 include("tools/reference.jl")
 
-const USAGE = """
-usage: julia --project=. run.jl INSTANCE [--log]
+# ── Settings ──────────────────────────────────────────────────────────────────
 
-  INSTANCE    a JSON file in the format of GAPLIB
-  --log       print the column generation and branch-and-price logs
 """
+    Settings(; pricer, alpha, subgradient, branching, time_limit, log)
+
+How to solve an instance:
+- `pricer`: `"vertigo"` (`KnapsackPricer`), `"dp"` (`pricers/knapsack_dp.jl`) or
+  `"mip"` (HiGHS)
+- `alpha`: Wentges smoothing of the duals, in [0, 1)
+- `subgradient`: most iterations of the subgradient warm start
+- `branching`: `"fractional"` or `"strong"`
+- `time_limit`: in seconds
+- `log`: whether to print the logs of Vertigo
+"""
+@kwdef struct Settings
+    pricer::String = "vertigo"
+    alpha::Float64 = 0.0
+    subgradient::Int = 0
+    branching::String = "fractional"
+    time_limit::Float64 = Inf
+    log::Bool = false
+end
+
+function _colgen_config(settings)
+    return ColGenConfig(
+        smoothing_alpha = settings.alpha,
+        subgradient_iterations = settings.subgradient,
+        time_limit = settings.time_limit,
+        silent = !settings.log
+    )
+end
+
+function _branch_and_price_config(settings)
+    strategies = Dict(
+        "fractional" => Vertigo.Branching.MostFractionalBranching(),
+        "strong" => Vertigo.Branching.MultiPhaseStrongBranching()
+    )
+    return BranchCutPriceConfig(
+        colgen = _colgen_config(settings),
+        branching_strategy = strategies[settings.branching],
+        time_limit = settings.time_limit,
+        log_level = settings.log ? 1 : 0
+    )
+end
+
+function _set_pricers!(decomposition, model, inst, pricer)
+    if pricer == "vertigo"
+        for id in subproblem_ids(decomposition)
+            set_pricer!(decomposition, id, KnapsackPricer(decomposition, id))
+        end
+    elseif pricer == "dp"
+        set_dp_pricers!(decomposition, model, inst)
+    elseif pricer != "mip"
+        throw(ArgumentError("unknown pricer $pricer"))
+    end
+    return nothing
+end
+
+# ── Solve ─────────────────────────────────────────────────────────────────────
+
+"""
+    solve_root(inst, settings) -> ColGenOutput
+
+Column generation alone: the bound of the root node.
+"""
+solve_root(inst, settings) = _run_vertigo(inst, settings, _colgen_config(settings)).optimizer.output
+
+"""
+    solve(inst, settings) -> NamedTuple
+
+Branch-and-price. `cost` is the cost of the solution as recomputed by
+`check_solution`, or `nothing` without a solution; `output` is the `BPOutput`.
+
+Throws an error if the solution is infeasible or if Vertigo reports another cost.
+"""
+function solve(inst, settings)
+    optimizer, x = _run_vertigo(inst, settings, _branch_and_price_config(settings))
+    output = optimizer.output
+    if isnothing(output.incumbent)
+        return (; cost = nothing, output, x = nothing)
+    end
+    solution = [MOI.get(optimizer, MOI.VariablePrimal(), x[k, t])
+                for k in axes(x, 1), t in axes(x, 2)]
+    cost = check_solution(inst, solution)
+    reported = output.incumbent.obj_value
+    if abs(cost - reported) > 1e-6
+        error("$(inst.name): Vertigo reports a cost of $reported, the solution costs $cost")
+    end
+    return (; cost, output, x = solution)
+end
 
 # A decomposition is used by one run only: each run builds its own.
-function solve_root(inst; log)
-    decomposition = decompose(build_model(inst))
-    optimizer = Vertigo.Optimizer(decomposition, _silent_highs(), ColGenConfig(silent = !log))
+function _run_vertigo(inst, settings, config)
+    model = build_model(inst)
+    decomposition = decompose(model)
+    _set_pricers!(decomposition, model, inst, settings.pricer)
+    highs = optimizer_with_attributes(
+        HiGHS.Optimizer, MOI.Silent() => true, "threads" => 1
+    )
+    optimizer = Vertigo.Optimizer(decomposition, highs, config)
     MOI.optimize!(optimizer)
-    return optimizer.output
+    return (; optimizer, x = model[:x])
 end
 
-function solve(inst; log)
-    decomposition = decompose(build_model(inst))
-    config = BranchCutPriceConfig(log_level = log ? 1 : 0)
-    optimizer = Vertigo.Optimizer(decomposition, _silent_highs(), config)
-    MOI.optimize!(optimizer)
-    return optimizer.output
+# ── Command line ──────────────────────────────────────────────────────────────
+
+const SETTINGS_USAGE = """
+  --pricer P          vertigo (default), dp or mip
+  --alpha A           Wentges smoothing, in [0, 1) (default: 0)
+  --subgradient N     most iterations of the subgradient warm start (default: 0)
+  --branching B       fractional (default) or strong
+  --time-limit S      seconds for branch-and-price"""
+
+const USAGE = """
+usage: julia --project=. run.jl INSTANCE [options]
+
+  INSTANCE            a GAPLIB .json file, or a text file of OR-Library
+  --check             also solve the compact MIP, and fail if the optima differ
+  --log               print the logs of Vertigo
+$SETTINGS_USAGE
+"""
+
+"""
+    parse_options(args, flags) -> (positional, options)
+
+Split the command line: `--name value` pairs, the `flags` that take no value,
+and the rest.
+"""
+function parse_options(args, flags)
+    positional = String[]
+    options = Dict{String,String}()
+    remaining = collect(args)
+    while !isempty(remaining)
+        arg = popfirst!(remaining)
+        if arg in flags
+            options[arg] = "true"
+        elseif startswith(arg, "--") && !isempty(remaining)
+            options[arg] = popfirst!(remaining)
+        else
+            push!(positional, arg)
+        end
+    end
+    return positional, options
 end
 
-_silent_highs() = optimizer_with_attributes(HiGHS.Optimizer, MOI.Silent() => true)
+# Takes its options out of `options`: what is left is unknown.
+function pop_settings!(options; time_limit)
+    return Settings(
+        pricer = pop!(options, "--pricer", "vertigo"),
+        alpha = parse(Float64, pop!(options, "--alpha", "0")),
+        subgradient = parse(Int, pop!(options, "--subgradient", "0")),
+        branching = pop!(options, "--branching", "fractional"),
+        time_limit = parse(Float64, pop!(options, "--time-limit", string(time_limit))),
+        log = haskey(options, "--log") && pop!(options, "--log") == "true"
+    )
+end
 
 function main(args)
-    paths = filter(!startswith("-"), args)
-    flags = filter(startswith("-"), args)
-    if length(paths) != 1 || !issubset(flags, ["--log"])
+    paths, options = parse_options(args, ["--check", "--log"])
+    checks = !isnothing(pop!(options, "--check", nothing))
+    settings = pop_settings!(options; time_limit = Inf)
+    if length(paths) != 1 || !isempty(options)
         print(USAGE)
         return 1
     end
-    log = "--log" in flags
+
     inst = read_instance(only(paths))
     println(inst.name, ": ", size(inst.cost, 1), " machines, ", size(inst.cost, 2), " tasks")
-
-    optimum = solve_compact(inst)
-    println("compact           LP ", solve_compact_lp(inst), "  optimum ", optimum)
-    root = solve_root(inst; log)
-    println("root col gen      LP ", root.master_lp_obj, "  bound ", root.incumbent_dual_bound)
-    elapsed = @elapsed output = solve(inst; log)
-    cost = isnothing(output.incumbent) ? Inf : output.incumbent.obj_value
-    println("branch-and-price  ", output.status, "  cost ", cost, "  bound ",
-        output.best_dual_bound, "  ", output.nodes_explored, " nodes  ",
-        round(elapsed; digits = 1), " s")
-    if abs(cost - optimum) > 1e-6
-        println("branch-and-price disagrees with the compact model")
-        return 1
+    elapsed = @elapsed result = solve(inst, settings)
+    output = result.output
+    println("status      ", output.status, " in ", round(elapsed; digits = 1), " s, ",
+        output.nodes_explored, " nodes")
+    println("root LP     ", output.root_lp_value)
+    println("bound       ", output.best_dual_bound)
+    println("cost        ", something(result.cost, "no solution"))
+    if !isnothing(result.x) && size(inst.cost, 2) <= 40
+        for k in axes(inst.cost, 1)
+            println("machine ", k, "   tasks ", join(findall(>(0.5), result.x[k, :]), " "))
+        end
+    end
+    if checks
+        optimum = solve_compact(inst)
+        println("compact     LP ", solve_compact_lp(inst), ", optimum ", optimum)
+        if isnothing(result.cost) || abs(result.cost - optimum) > 1e-6
+            println("branch-and-price disagrees with the compact model")
+            return 1
+        end
     end
     return 0
 end

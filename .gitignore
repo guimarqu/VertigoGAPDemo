@@ -2,3 +2,5 @@ Manifest.toml
 *.log
 .tmp/
 results/
+instances/gaplib/
+instances/yagiura/

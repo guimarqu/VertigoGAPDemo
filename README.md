@@ -38,8 +38,8 @@ each has its own subproblem: a 0-1 knapsack, solved as a MIP by HiGHS.
 
 ```sh
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
-julia --project=. gap.jl instances/gap1_0.json
-julia --project=. gap.jl instances/gap1_0.json --log
+julia --project=. run.jl instances/gaplib_small/gap1_0.json
+julia --project=. run.jl instances/gaplib_small/gap1_0.json --log
 ```
 
 `--log` prints the column generation and branch-and-price logs.

@@ -1,0 +1,192 @@
+instance,set,bks,optimal,lb,objective_convention,source,source_url,retrieved_on
+toy,homemade,160,false,141.667,min cost,GAPLIB table; lb is the LP value,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+trivial,homemade,161,false,144.333,min cost,GAPLIB table; lb is the LP value,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+example8x3,homemade,325,true,325,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+arica,homemade,,,,min cost,GAPLIB publishes 5011 with an LP value that is not the one of its file: not usable,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+baghdad,homemade,31026,true,31026,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+bogota,homemade,6104,true,6104,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+budapest,homemade,3739,true,3739,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+cesenaGAP,homemade,2881,true,2881,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+elba,homemade,10979,true,10979,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+ForliCesenaGAP,homemade,14800,true,14800,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+galway,homemade,4524,true,4524,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+GAP40x5a,homemade,3439,true,3439,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+GAP40x5tf,homemade,2711,true,2711,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+romagna,real,,,,min cost,GAPLIB publishes 1118436 with an LP value that is not the one of its file: not usable,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+FAPGAP,real,4082,false,3810.94,min cost,GAPLIB table; lb is the LP value,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+beas_15_5_0,beas,223,true,223,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+beas_50_10_0,beas,798,true,798,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+beas_50_10_1,beas,789,true,789,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+beas_50_10_2,beas,795,true,795,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+beas_50_10_3,beas,798,true,798,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+beas_50_10_4,beas,788,true,788,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+beas_60_10_0,beas,961,true,961,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+beas_60_10_1,beas,946,true,946,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+beas_60_10_2,beas,953,true,953,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+beas_60_10_3,beas,952,true,952,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+beas_60_10_4,beas,948,true,948,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_100_5_0,yag,6351,false,,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_100_5_1,yag,6405,false,,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_100_5_2,yag,6443,false,,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_100_10_0,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_100_10_1,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_100_10_2,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_100_20_0,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_100_20_1,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_100_20_2,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_200_5_0,yag,12938,false,,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_200_5_1,yag,12918,false,,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_200_5_2,yag,12965,false,,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_200_10_0,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_200_10_1,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_200_10_2,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_200_20_0,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_200_20_1,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+yag_200_20_2,yag,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_5_0,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_5_1,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_5_2,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_5_3,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_5_4,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_10_0,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_10_1,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_10_2,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_10_3,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_10_4,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_20_0,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_20_1,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_20_2,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_20_3,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_100_20_4,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_5_0,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_5_1,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_5_2,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_5_3,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_5_4,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_10_0,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_10_1,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_10_2,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_10_3,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_10_4,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_20_0,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_20_1,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_20_2,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_20_3,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gamma_200_20_4,gamma,,,,min cost,none published in GAPLIB,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap1_0,orlib,261,true,261,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap1_1,orlib,269,true,269,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap1_2,orlib,256,true,256,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap1_3,orlib,274,true,274,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap1_4,orlib,251,true,251,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap2_0,orlib,277,true,277,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap2_1,orlib,269,true,269,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap2_2,orlib,260,true,260,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap2_3,orlib,269,true,269,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap2_4,orlib,267,true,267,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap3_0,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap3_1,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap3_2,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap3_3,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap3_4,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap4_0,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap4_1,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap4_2,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap4_3,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap4_4,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap5_0,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap5_1,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap5_2,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap5_3,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap5_4,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap6_0,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap6_1,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap6_2,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap6_3,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap6_4,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap7_0,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap7_1,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap7_2,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap7_3,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap7_4,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap8_0,orlib,797,true,797,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap8_1,orlib,783,true,783,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap8_2,orlib,800,true,800,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap8_3,orlib,789,true,789,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap8_4,orlib,792,true,792,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap9_0,orlib,482,true,482,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap9_1,orlib,476,true,476,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap9_2,orlib,496,true,496,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap9_3,orlib,497,true,497,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap9_4,orlib,488,true,488,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap10_0,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap10_1,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap10_2,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap10_3,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap10_4,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap11_0,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap11_1,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap11_2,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap11_3,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap11_4,orlib,,,,min cost,none found: OR-Library gives the optimum of the maximisation only,http://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html,2026-12-20
+gap12_0,orlib,974,true,974,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap12_1,orlib,956,true,956,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap12_2,orlib,941,true,941,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap12_3,orlib,954,true,954,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gap12_4,orlib,945,true,945,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapa_0,A,1698,true,1698,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapa_1,A,3235,true,3235,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapa_2,A,1360,true,1360,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapa_3,A,2623,true,2623,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapa_4,A,1158,true,1158,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapa_5,A,2339,true,2339,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapb_0,B,1843,true,1843,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapb_1,B,3552,true,3552,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapb_2,B,1407,true,1407,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapb_3,B,2827,true,2827,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapb_4,B,1166,true,1166,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapb_5,B,2339,true,2339,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
+gapc_0,C,1931,true,1931,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+gapc_1,C,3456,true,3456,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+gapc_2,C,1402,true,1402,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+gapc_3,C,2806,true,2806,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+gapc_4,C,1243,true,1243,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+gapc_5,C,2391,true,2391,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+gapd_0,D,6353,true,6353,min cost,Posta Ferland Michelon 2011 table 2,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+gapd_1,D,12742,true,12742,min cost,Posta Ferland Michelon 2011 table 2,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+gapd_2,D,6347,true,6347,min cost,Posta Ferland Michelon 2011 table 2,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+gapd_3,D,12430,true,12430,min cost,Posta Ferland Michelon 2011 table 2,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+gapd_4,D,6185,true,6185,min cost,Posta Ferland Michelon 2011 table 2,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+gapd_5,D,12238,false,12235,min cost,bks Sadykov et al. 2015 table 1; lb Posta Ferland Michelon 2011 table 2,https://www.math.u-bordeaux.fr/~rsadykov/papers/Sadykov_etall_SBPO15.pdf,2026-12-20
+e05100,E,12681,true,12681,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e05200,E,24930,true,24930,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e10100,E,11577,true,11577,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e10200,E,23307,true,23307,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e10400,E,45746,true,45746,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e15900,E,102421,true,102421,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e20100,E,8436,true,8436,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e20200,E,22379,true,22379,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e20400,E,44877,true,44877,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e201600,E,180645,true,180645,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e30900,E,100427,true,100427,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e40400,E,44561,true,44561,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e60900,E,100149,true,100149,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e401600,E,178293,true,178293,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+e801600,E,176820,true,176820,min cost,Posta Ferland Michelon 2011 table 3,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+c10400,C,5597,true,5597,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+c20400,C,4782,true,4782,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+c40400,C,4244,true,4244,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+c15900,C,11340,true,11340,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+c30900,C,9982,true,9982,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+c60900,C,9326,true,9326,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+c201600,C,18802,true,18802,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+c401600,C,17145,true,17145,min cost,Posta Ferland Michelon 2011 table 1,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+c801600,C,16285,false,16284,min cost,bks Sadykov et al. 2015 table 1; lb Posta Ferland Michelon 2011 table 1,https://www.math.u-bordeaux.fr/~rsadykov/papers/Sadykov_etall_SBPO15.pdf,2026-12-20
+d10400,D,24961,true,24961,min cost,Posta Ferland Michelon 2011 table 2,https://www.cirrelt.ca/DocumentsTravail/CIRRELT-2011-17.pdf,2026-12-20
+d20400,D,24568,false,24563,min cost,bks Sadykov et al. 2015 table 1; lb Posta Ferland Michelon 2011 table 2,https://www.math.u-bordeaux.fr/~rsadykov/papers/Sadykov_etall_SBPO15.pdf,2026-12-20
+d40400,D,24356,false,24350,min cost,bks Sadykov et al. 2015 table 1; lb Posta Ferland Michelon 2011 table 2,https://www.math.u-bordeaux.fr/~rsadykov/papers/Sadykov_etall_SBPO15.pdf,2026-12-20
+d15900,D,55404,true,55404,min cost,bks Sadykov et al. 2015 table 1; lb Posta Ferland Michelon 2011 table 2,https://www.math.u-bordeaux.fr/~rsadykov/papers/Sadykov_etall_SBPO15.pdf,2026-12-20
+d30900,D,54840,false,54834,min cost,bks Sadykov et al. 2015 table 1; lb Posta Ferland Michelon 2011 table 2,https://www.math.u-bordeaux.fr/~rsadykov/papers/Sadykov_etall_SBPO15.pdf,2026-12-20
+d60900,D,54554,false,54551,min cost,bks Sadykov et al. 2015 table 1; lb Posta Ferland Michelon 2011 table 2,https://www.math.u-bordeaux.fr/~rsadykov/papers/Sadykov_etall_SBPO15.pdf,2026-12-20
+d201600,D,97825,false,97824,min cost,bks Sadykov et al. 2015 table 1; lb Posta Ferland Michelon 2011 table 2,https://www.math.u-bordeaux.fr/~rsadykov/papers/Sadykov_etall_SBPO15.pdf,2026-12-20
+d401600,D,97106,true,97106,min cost,bks Sadykov et al. 2015 table 1; lb Posta Ferland Michelon 2011 table 2,https://www.math.u-bordeaux.fr/~rsadykov/papers/Sadykov_etall_SBPO15.pdf,2026-12-20
+d801600,D,97035,false,97034,min cost,bks Yagiura Ibaraki Glover 2006 table 6; lb Posta Ferland Michelon 2011 table 2,https://leeds-faculty.colorado.edu/glover/article%20-%20Ejection%20Chains%20&%20Path%20Relinking%20for%20GAP%20YagiuraIbarakiGloverEJOR2006.pdf,2026-12-20

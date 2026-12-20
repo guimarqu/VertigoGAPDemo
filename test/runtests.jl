@@ -44,7 +44,7 @@ end
     @testset "values before the restructuring: $path, $pricer" for
             (path, lp, root, optimum) in BEFORE, pricer in PRICERS
         inst = read_instance(joinpath(INSTANCES, path))
-        settings = Settings(; pricer)
+        settings = Settings(; pricer, alpha = 0.0)
         @test solve_compact_lp(inst) ≈ lp atol = 1e-9
         @test solve_compact(inst) ≈ optimum atol = 1e-9
         @test solve_root(inst, settings).master_lp_obj ≈ root atol = 1e-9
@@ -130,7 +130,7 @@ end
     @testset "strong branching and root settings keep the optimum" begin
         inst = read_instance(joinpath(SMALL, "gap1_0.json"))
         for settings in (
-            Settings(branching = "strong"), Settings(alpha = 0.5), Settings(subgradient = 50)
+            Settings(branching = "strong"), Settings(), Settings(subgradient = 50)
         )
             @test solve(inst, settings).cost == 261
         end

@@ -26,7 +26,7 @@ How to solve an instance:
 """
 @kwdef struct Settings
     pricer::String = "vertigo"
-    alpha::Float64 = 0.0
+    alpha::Float64 = 0.5
     subgradient::Int = 0
     branching::String = "fractional"
     time_limit::Float64 = Inf
@@ -37,6 +37,9 @@ function _colgen_config(settings)
     return ColGenConfig(
         smoothing_alpha = settings.alpha,
         subgradient_iterations = settings.subgradient,
+        # The default, 1000, stops before convergence on 200 tasks and 5
+        # machines: the root value is then no bound. Only time stops it here.
+        max_cg_iterations = 1_000_000,
         time_limit = settings.time_limit,
         silent = !settings.log
     )
@@ -101,6 +104,18 @@ function solve(inst, settings)
     return (; cost, output, x = solution)
 end
 
+"""
+    converged_root_lp(output) -> Union{Float64,Nothing}
+
+The root LP value, or `nothing` if the time ran out in the root node: the master
+has then not converged, and its value is no bound.
+"""
+function converged_root_lp(output)
+    is_stopped_at_root =
+        output.nodes_explored <= 1 && string(output.status) == "TIME_LIMIT"
+    return is_stopped_at_root ? nothing : output.root_lp_value
+end
+
 # A decomposition is used by one run only: each run builds its own.
 function _run_vertigo(inst, settings, config)
     model = build_model(inst)
@@ -116,12 +131,14 @@ end
 
 # ── Command line ──────────────────────────────────────────────────────────────
 
-const SETTINGS_USAGE = """
-  --pricer P          vertigo (default), dp or mip
-  --alpha A           Wentges smoothing, in [0, 1) (default: 0)
-  --subgradient N     most iterations of the subgradient warm start (default: 0)
-  --branching B       fractional (default) or strong
-  --time-limit S      seconds for branch-and-price"""
+# Joined by hand: a triple-quoted string would lose its indentation.
+const SETTINGS_USAGE = join([
+    "  --pricer P          vertigo (default), dp or mip",
+    "  --alpha A           Wentges smoothing, in [0, 1) (default: 0.5)",
+    "  --subgradient N     most iterations of the subgradient warm start (default: 0)",
+    "  --branching B       fractional (default) or strong",
+    "  --time-limit S      seconds for branch-and-price",
+], "\n")
 
 const USAGE = """
 usage: julia --project=. run.jl INSTANCE [options]
@@ -159,7 +176,7 @@ end
 function pop_settings!(options; time_limit)
     return Settings(
         pricer = pop!(options, "--pricer", "vertigo"),
-        alpha = parse(Float64, pop!(options, "--alpha", "0")),
+        alpha = parse(Float64, pop!(options, "--alpha", "0.5")),
         subgradient = parse(Int, pop!(options, "--subgradient", "0")),
         branching = pop!(options, "--branching", "fractional"),
         time_limit = parse(Float64, pop!(options, "--time-limit", string(time_limit))),
@@ -168,6 +185,10 @@ function pop_settings!(options; time_limit)
 end
 
 function main(args)
+    if "--help" in args
+        print(USAGE)
+        return 0
+    end
     paths, options = parse_options(args, ["--check", "--log"])
     checks = !isnothing(pop!(options, "--check", nothing))
     settings = pop_settings!(options; time_limit = Inf)
@@ -182,7 +203,7 @@ function main(args)
     output = result.output
     println("status      ", output.status, " in ", round(elapsed; digits = 1), " s, ",
         output.nodes_explored, " nodes")
-    println("root LP     ", output.root_lp_value)
+    println("root LP     ", something(converged_root_lp(output), "not converged"))
     println("bound       ", output.best_dual_bound)
     println("cost        ", something(result.cost, "no solution"))
     if !isnothing(result.x) && size(inst.cost, 2) <= 40

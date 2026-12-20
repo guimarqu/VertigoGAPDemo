@@ -6,8 +6,8 @@ using Printf
 
 include("../run.jl")
 
-const INSTANCES = joinpath(@__DIR__, "..", "instances")
-const RESULTS = joinpath(@__DIR__, "..", "results")
+const INSTANCES = normpath(@__DIR__, "..", "instances")
+const RESULTS = normpath(@__DIR__, "..", "results")
 
 const BENCH_USAGE = """
 usage: julia --project=. tools/bench.jl --set quick|full|large [options]
@@ -95,14 +95,11 @@ function bench_instance(inst, known, settings, machine)
     dual_bound = isfinite(output.best_dual_bound) ? output.best_dual_bound : nothing
     _check_against_references(inst, known, output.status, cost, dual_bound)
 
-    # When the time runs out in the root node, its master LP has not converged
-    # and its value is no bound.
-    is_root_solved = output.nodes_explored > 1 || string(output.status) != "TIME_LIMIT"
     nb_machines, nb_tasks = size(inst.cost)
     return (;
         instance = inst.name, n = nb_tasks, m = nb_machines,
         status = string(output.status), time_s,
-        root_lp = is_root_solved ? output.root_lp_value : nothing,
+        root_lp = converged_root_lp(output),
         root_time_s = nothing,    # not exposed by Vertigo
         dual_bound, primal_bound = cost,
         bks = known.cost, bks_optimal = known.is_optimal,
@@ -204,7 +201,9 @@ function _mean_cell(values, format)
     if isempty(known)
         return "–"
     end
-    mean = Printf.format(Printf.Format(format), sum(known) / length(known))
+    # Adding 0.0 turns the -0.0 of a rounding error into 0.0.
+    average = round(sum(known) / length(known); digits = 3) + 0.0
+    mean = Printf.format(Printf.Format(format), average)
     return length(known) == length(values) ? mean : "$mean ($(length(known)))"
 end
 
@@ -244,6 +243,10 @@ function run_bench(instances, best_known, settings, path)
 end
 
 function bench_main(args)
+    if "--help" in args
+        print(BENCH_USAGE)
+        return 0
+    end
     rest, options = parse_options(args, ["--log"])
     set = pop!(options, "--set", "quick")
     families = pop!(options, "--family", nothing)

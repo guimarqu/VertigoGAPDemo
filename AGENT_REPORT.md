@@ -173,6 +173,7 @@ Results are written after each instance, so a run can be stopped without losing 
 2. `d401600`: Yagiura et al. publish 97105, Posta et al. a lower bound of 97106.
    They contradict each other; 97106 is used, and marked optimal.
 3. The seven E optima where the proven values replace those of GAPLIB.
-4. The licence of the committed GAPLIB conversions: GAPLIB states none.
+4. The licence of `example.json`, `arica` and `beas_15_5_0`, which were already public:
+   GAPLIB states none. The 23 others have the data of OR-Library (MIT), compared file by file.
 5. Expect few solved D and E instances. Most runs of 20 s end without any feasible
    solution, so the missing piece looks like a primal heuristic more than the bound.

@@ -117,11 +117,12 @@ GAPLIB has a single type C instance of size 100 × 5. The quick set takes the
 three type C instances with 100 tasks, on 5, 10 and 20 machines. GAPLIB also
 lists `beas_15_5_1` to `beas_15_5_4`, but their links are dead.
 
-**Licence.** The committed files are GAPLIB conversions. Most of their data come from
-[OR-Library](http://people.brunel.ac.uk/~mastjjb/jeb/orlib/legal.html), which is
-under the MIT licence; `example.json`, `arica` and `beas_15_5_0` are GAPLIB's
-own. GAPLIB and Yagiura state no licence, so the rest is downloaded from frozen
-URLs and checked by sha256.
+**Licence.** The 23 instances of the quick set have exactly the data of
+[OR-Library](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/legal.html), which is
+under the MIT licence: see [`ORLIB_LICENSE.txt`](instances/ORLIB_LICENSE.txt).
+`example.json`, `arica` and `beas_15_5_0` are GAPLIB's own, and were already in this
+repository. GAPLIB and Yagiura state no licence, so the rest is downloaded from
+frozen URLs and checked by sha256.
 
 **Conventions.** All data are integers, and the cost is minimised. OR-Library
 gives the optima of `gap1` to `gap12` as a *maximisation*. GAPLIB keeps the same
@@ -244,5 +245,4 @@ Vertigo with the literature: sourced BKS, root gaps, checked solutions.
 
 MIT, see [LICENSE](LICENSE).
 
-This covers the code. The instances that come from GAPLIB, OR-Library and Yagiura keep the
-terms of their authors, see "Instances and BKS".
+The instances keep the terms of their authors, see "Instances and BKS".

@@ -239,3 +239,10 @@ Vertigo with the literature: sourced BKS, root gaps, checked solutions.
 | No bound, no root LP value and no proof when the time runs out at the root | Vertigo can drop a feasible node, or report a wrong bound or a false `OPTIMAL`, when the limit falls inside column generation. [`tools/complete_runs.jl`](tools/complete_runs.jl) lets the limit stop the search between two nodes only | [#227](https://github.com/guimarqu/Vertigo.jl/issues/227) |
 | A known solution cannot start the search | external solutions fail with a pricer set by `set_pricer!` | [#182](https://github.com/guimarqu/Vertigo.jl/issues/182) |
 | A run can exceed its time limit | after the root, the node under way is always finished, with its strong branching probes: that is the price of the guard above. At the root, Vertigo checks the time between iterations only (9 s late on 1600 tasks and 80 machines) | #227 |
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+This covers the code. The instances that come from GAPLIB, OR-Library and Yagiura keep the
+terms of their authors, see "Instances and BKS".

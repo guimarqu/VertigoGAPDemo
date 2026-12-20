@@ -105,7 +105,7 @@ Branch-and-price, with the guard
 
 ### What the guard changed (Vertigo #227)
 
-`tools/complete_runs.jl` is a copy from VertigoRosteringDemo, commit 24ddca9. The
+`tools/complete_runs.jl` is a copy from VertigoRosteringDemo, commit 6a2ac0d. The
 runs behind the published tables were done again.
 
 - **No result was wrong.** No solved instance, cost or quick result changed, and no

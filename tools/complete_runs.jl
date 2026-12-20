@@ -1,4 +1,4 @@
-# Copied unchanged from VertigoRosteringDemo, tools/complete_runs.jl, commit 24ddca9.
+# Copied unchanged from VertigoRosteringDemo, tools/complete_runs.jl, commit 6a2ac0d.
 # The Vertigo bug is https://github.com/guimarqu/Vertigo.jl/issues/227.
 
 # Guard against wrong bounds. When the time limit falls inside a column generation run, Vertigo

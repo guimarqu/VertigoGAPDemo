@@ -1,7 +1,6 @@
-# The generalized assignment problem (GAP): the model and its decomposition.
+# The generalized assignment problem (GAP): the instance and the compact model.
 
 using JuMP
-using Vertigo
 
 struct GAPInstance
     name::String
@@ -30,19 +29,4 @@ function build_model(inst)
         sum(w[k, t] * x[k, t] for t in tasks) <= Q[k])
     @objective(model, Min, sum(c[k, t] * x[k, t] for k in machines, t in tasks))
     return model
-end
-
-"""
-    decompose(model) -> DWReformulation
-
-One subproblem per machine: its variables and its knapsack. Only the assignment
-of the tasks links the machines, so it stays in the master.
-"""
-function decompose(model)
-    decomposition, _ = @dantzig_wolfe model begin
-        x[k, _]     => subproblem(k)
-        knapsack[k] => subproblem(k)
-        assign[_]   => master()
-    end
-    return decomposition
 end

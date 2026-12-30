@@ -81,7 +81,7 @@ end
         @test result.cost == optimum
     end
 
-    @testset "example of the README" begin
+    @testset "example" begin
         inst = read_instance(joinpath(INSTANCES, "example.json"))
         x = zeros(3, 6)
         for (t, k) in enumerate([1, 2, 3, 3, 2, 3])

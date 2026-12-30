@@ -5,6 +5,7 @@ using HiGHS
 using Vertigo
 
 include("model.jl")
+include("decomposition.jl")
 include("pricers/knapsack_dp.jl")
 include("tools/read_instance.jl")
 include("tools/check_solution.jl")

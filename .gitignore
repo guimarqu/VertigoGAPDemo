@@ -4,3 +4,7 @@ Manifest.toml
 results/
 instances/gaplib/
 instances/yagiura/
+benchmark/instances/*
+!benchmark/instances/gap[1-4]_*.json
+!benchmark/instances/gapc_[024].json
+!benchmark/reference/Manifest.toml

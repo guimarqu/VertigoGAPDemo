@@ -42,8 +42,8 @@ end
 
 # Feasible, of cost 1e6. The costs are above the one of the artificial variables
 # and the pricing is slow, so that a time limit falls in Phase 0 or Phase 1 of the
-# root, where Vertigo can prove something false. From VertigoRosteringDemo.
-function slow_root_bound(strategy; time_limit)
+# root, which must not prove anything false. From VertigoRosteringDemo.
+function slow_root_bound(; time_limit)
     model = Model()
     @variable(model, x[k in 1:2, t in 1:1], Bin)
     @constraint(model, assign[t in 1:1], x[1, t] + x[2, t] == 1)
@@ -60,7 +60,7 @@ function slow_root_bound(strategy; time_limit)
         end
     end
     config = BranchCutPriceConfig(;
-        colgen = ColGenConfig(silent = true), branching_strategy = strategy, time_limit
+        colgen = ColGenConfig(silent = true), time_limit
     )
     highs = optimizer_with_attributes(HiGHS.Optimizer, MOI.Silent() => true)
     optimizer = Vertigo.Optimizer(decomposition, highs, config)
@@ -81,7 +81,7 @@ end
         @test result.cost == optimum
     end
 
-    @testset "example of the README" begin
+    @testset "example" begin
         inst = read_instance(joinpath(INSTANCES, "example.json"))
         x = zeros(3, 6)
         for (t, k) in enumerate([1, 2, 3, 3, 2, 3])
@@ -155,12 +155,9 @@ end
         end
     end
 
-    @testset "a root cut by the time limit proves nothing" begin
+    @testset "a root cut by the time limit proves nothing false" begin
         for time_limit in [0.1:0.1:1.4; Inf]
-            strategy = CompleteRuns(Vertigo.Branching.MostFractionalBranching())
-            bound = slow_root_bound(strategy; time_limit)
-            @test !strategy.is_root_complete[] || bound <= 1e6 + 1e-4
-            @test strategy.is_root_complete[] || isfinite(time_limit)
+            @test slow_root_bound(; time_limit) <= 1e6 + 1e-4
         end
     end
 

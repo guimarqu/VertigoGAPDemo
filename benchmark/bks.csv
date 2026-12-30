@@ -1,4 +1,4 @@
-instance,set,bks,optimal,lb,objective_convention,source,source_url,retrieved_on
+instance,set,value,proved,bound,objective_convention,source,source_url,retrieved_on
 toy,homemade,160,false,141.667,min cost,GAPLIB table; lb is the LP value,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
 trivial,homemade,161,false,144.333,min cost,GAPLIB table; lb is the LP value,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20
 example8x3,homemade,325,true,325,min cost,GAPLIB table,http://astarte.csr.unibo.it/gapdata/gapinstances.html,2026-12-20

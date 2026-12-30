@@ -9,7 +9,6 @@ include("decomposition.jl")
 include("pricers/knapsack_dp.jl")
 include("tools/read_instance.jl")
 include("tools/check_solution.jl")
-include("tools/complete_runs.jl")
 include("tools/reference.jl")
 
 # ── Settings ──────────────────────────────────────────────────────────────────
@@ -55,12 +54,12 @@ function _branching_rule(settings)
     return rules[settings.branching]
 end
 
-function _branch_and_price_config(settings, strategy)
+function _branch_and_price_config(settings)
     return BranchCutPriceConfig(
         # The limit is on the search alone: one on each column generation run
         # could cut a node in the middle.
         colgen = _colgen_config(settings; time_limit = Inf),
-        branching_strategy = strategy,
+        branching_strategy = _branching_rule(settings),
         time_limit = settings.time_limit,
         log_level = settings.log ? 1 : 0
     )
@@ -88,11 +87,8 @@ Column generation alone, the root node: `is_complete`, whether it converged, and
 `lp`, the value of the master LP, or `nothing` if it did not.
 """
 function solve_root(inst, settings)
-    elapsed = @elapsed run = _run_vertigo(inst, settings, _colgen_config(settings))
-    # Past the limit, not even the status `optimal` can be trusted: see
-    # `tools/complete_runs.jl`.
-    output = run.optimizer.output
-    is_complete = elapsed < settings.time_limit && output.status == Vertigo.ColGen.optimal
+    output = _run_vertigo(inst, settings, _colgen_config(settings)).optimizer.output
+    is_complete = output.status == Vertigo.ColGen.optimal
     return (; is_complete, lp = is_complete ? output.master_lp_obj : nothing)
 end
 
@@ -106,25 +102,29 @@ Branch-and-price:
 - `root_lp`: the value of the master LP at the root
 - `nodes`: the number of nodes evaluated
 
-A missing value is `nothing`. If the time runs out in the root node, nothing is
-proved: the status is `"TIME_LIMIT"`, without a bound nor a root value.
+A missing value is `nothing`. There is no root value if the time runs out in the root
+node.
 
 Throws an error if the solution is infeasible or if Vertigo reports another cost.
 """
 function solve(inst, settings)
-    strategy = CompleteRuns(_branching_rule(settings))
-    config = _branch_and_price_config(settings, strategy)
-    optimizer, x = _run_vertigo(inst, settings, config)
+    optimizer, x = _run_vertigo(inst, settings, _branch_and_price_config(settings))
     output = optimizer.output
-    is_proved = strategy.is_root_complete[]
     cost, solution = _checked_solution(inst, optimizer, x)
     return (;
-        status = is_proved ? string(output.status) : "TIME_LIMIT",
+        status = string(output.status),
         cost, x = solution,
-        bound = is_proved && isfinite(output.best_dual_bound) ? output.best_dual_bound : nothing,
-        root_lp = is_proved ? output.root_lp_value : nothing,
+        bound = isfinite(output.best_dual_bound) ? output.best_dual_bound : nothing,
+        root_lp = root_lp_of(output),
         nodes = output.nodes_explored
     )
+end
+
+# The value of the root LP, or `nothing` if the time limit cut the root: Vertigo then gives the
+# value over the columns found so far.
+function root_lp_of(output)
+    is_cut = output.status == Vertigo.TIME_LIMIT && output.nodes_explored <= 1
+    return is_cut ? nothing : output.root_lp_value
 end
 
 function _checked_solution(inst, optimizer, x)
